@@ -3,7 +3,7 @@
 See who your best, slipping and lost repeat customers are, from your shop's order export, in
 a few minutes. Free, open source (MIT), and private: your file never leaves your computer.
 
-**Open the app:** https://andreacasonato.github.io/rfm-matrix/
+**Open the app:** https://madebyandre.github.io/rfm-matrix/
 
 ## What it does
 
@@ -67,7 +67,7 @@ first.
 
 Every error message has a **Diagnostics** panel. Copy its report (it contains no customer
 data), then press **Report a bug** beside it, which opens a new
-[GitHub issue](https://github.com/andreacasonato/rfm-matrix/issues), and paste it there with the
+[GitHub issue](https://github.com/madebyandre/rfm-matrix/issues), and paste it there with the
 steps that led to it. For anything else, use **Feedback** at the top of every screen. Never paste your order file
 or customer details: issues are public.
 
