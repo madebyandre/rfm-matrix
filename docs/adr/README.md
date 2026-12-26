@@ -26,6 +26,7 @@ consequences, governance, notes.
 | [0018](0018-storage-and-accessibility-test-tools.md) | Test tools for storage and accessibility | Accepted |
 | [0019](0019-snapshot-records.md) | How a snapshot is saved: file fingerprint, extra fields, one transaction | Accepted |
 | [0020](0020-offline-service-worker.md) | Offline after first load, with a hand-written service worker | Accepted |
+| [0021](0021-security-upgrades.md) | Security upgrades: Vite, Papa Parse and parse5 | Accepted |
 
 ## Template
 
