@@ -18,6 +18,8 @@ What changed in each release, written for the people who use the app. Versions f
   the app reads, and a small example.
 - **Sort the segment list** by customers, share or revenue, highest or lowest first.
 - **Movement** warns when two analyses used different score thresholds.
+- **Start here:** above the grid, the segments to act on first, each with what to do and a
+  button to export it.
 - **Light or dark:** a button in the name bar, remembered on this device. Until you press it,
   the app follows your system.
 

@@ -9,7 +9,7 @@ export function useHeadingFocus(container: RefObject<HTMLElement | null>, screen
     previous.current = screen;
     const inside = container.current;
     const heading =
-      inside?.querySelector<HTMLElement>('h1, h2') ??
+      inside?.querySelector<HTMLElement>('h1, h2:not([data-panel-heading])') ??
       inside?.closest('main')?.querySelector<HTMLElement>('h1');
     if (!heading) return;
     heading.tabIndex = -1;
