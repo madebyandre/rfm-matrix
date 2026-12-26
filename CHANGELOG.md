@@ -3,7 +3,48 @@
 What changed in each release, written for the people who use the app. Versions follow
 [docs/RELEASE.md](docs/RELEASE.md).
 
-## Unreleased
+## 0.4.0 (2026-12-26)
+
+**The app has a new address:** https://madebyandre.github.io/rfm-matrix/. The old one no longer
+loads, and projects saved there do not appear at the new one. If you saved a project file, use
+**Open project file** to bring it over.
+
+### New
+
+- **Start here:** above the grid, the segments to act on first, each with what to do and a
+  button to export it.
+- **Logo:** press it in the top left to go to the start screen. It is the browser tab's icon
+  too.
+- **Light or dark:** a button in the name bar, remembered on this device. Until you press it,
+  the app follows your system.
+
+### Better
+
+- The browser's Back button now goes back one screen instead of leaving the app, and keyboard
+  focus moves to the new screen's heading.
+- The grid's segment outlines are lighter, and segment names in the table stay on one line on
+  wider screens.
+- In the dark theme, the grid's numbers stay readable while the cells fill in.
+- On phones, the grid shows a letter for each segment instead of a name broken across lines;
+  the segment table beside it shows the same letters.
+- Score thresholds no longer scrolls sideways on a phone.
+- Controls with nothing to do are gone or switched off: page buttons on a one-page list, and
+  Subtract refunds for a file with no refunds.
+
+### Fixed
+
+- A security fix in the CSV reader: a file with a single quoted column could freeze the app
+  while it was read.
+
+## 0.3.0 (2026-11-13)
+
+### New
+
+- **What your file needs:** the upload screen and the Guide list the columns an order export
+  must have (customer ID or email, order ID, order date and amount), the date and amount forms
+  the app reads, and a small example.
+
+## 0.2.0 (2026-10-31)
 
 ### New
 
@@ -13,19 +54,8 @@ What changed in each release, written for the people who use the app. Versions f
   cards on Clean and settings. A saved analysis keeps the new thresholds.
 - **Guide:** what RFM is, how scores and segments work, and how to use the app, from the name bar
   on every screen.
-- **What your file needs:** the upload screen and the Guide list the columns an order export
-  must have (customer ID or email, order ID, order date and amount), the date and amount forms
-  the app reads, and a small example.
 - **Sort the segment list** by customers, share or revenue, highest or lowest first.
 - **Movement** warns when two analyses used different score thresholds.
-- The grid's segment outlines are lighter, and segment names in the table stay on one line on
-  wider screens.
-- **Start here:** above the grid, the segments to act on first, each with what to do and a
-  button to export it.
-- **Logo:** press it in the top left to go to the start screen. It is the browser tab's icon
-  too.
-- **Light or dark:** a button in the name bar, remembered on this device. Until you press it,
-  the app follows your system.
 
 ### Better
 
@@ -38,14 +68,6 @@ What changed in each release, written for the people who use the app. Versions f
 ## 0.1.0 (2026-10-30)
 
 The first release, for early testers.
-- The browser's Back button now goes back one screen instead of leaving the app, and keyboard
-  focus moves to the new screen's heading.
-- In the dark theme, the grid's numbers stay readable while the cells fill in.
-- On phones, the grid shows a letter for each segment instead of a name broken across lines;
-  the segment table beside it shows the same letters.
-- Score thresholds no longer scrolls sideways on a phone.
-- Controls with nothing to do are gone or switched off: page buttons on a one-page list, and
-  Subtract refunds for a file with no refunds.
 
 ### What you can do
 
