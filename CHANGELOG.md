@@ -36,6 +36,8 @@ The first release, for early testers.
 - On phones, the grid shows a letter for each segment instead of a name broken across lines;
   the segment table beside it shows the same letters.
 - Score thresholds no longer scrolls sideways on a phone.
+- Controls with nothing to do are gone or switched off: page buttons on a one-page list, and
+  Subtract refunds for a file with no refunds.
 
 ### What you can do
 

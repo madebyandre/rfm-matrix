@@ -104,14 +104,16 @@ export function CustomerList({
         <p>
           Showing {count(first)}–{count(last)} of {count(page.total)}
         </p>
-        <div className="flex gap-2">
-          <Button disabled={pageIndex === 0} onClick={() => onPage(pageIndex - 1)}>
-            Previous page
-          </Button>
-          <Button disabled={last >= page.total} onClick={() => onPage(pageIndex + 1)}>
-            Next page
-          </Button>
-        </div>
+        {page.total > pageSize && (
+          <div className="flex gap-2">
+            <Button disabled={pageIndex === 0} onClick={() => onPage(pageIndex - 1)}>
+              Previous page
+            </Button>
+            <Button disabled={last >= page.total} onClick={() => onPage(pageIndex + 1)}>
+              Next page
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

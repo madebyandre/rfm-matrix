@@ -41,6 +41,7 @@ export function CleaningOptions({
 }: Props) {
   const set = (patch: Partial<Choices>) => onChange({ ...choices, ...patch });
   const canNet = mapping.tax !== undefined || mapping.shipping !== undefined;
+  const canRefund = mapping.refunded !== undefined || refundRows > 0;
   const latest = latestDay === undefined ? 'no dated orders' : formatDay((latestDay + 1) * dayMs);
   return (
     <>
@@ -102,7 +103,8 @@ export function CleaningOptions({
           <input
             className={tick}
             type="checkbox"
-            checked={choices.subtractRefunds}
+            disabled={!canRefund}
+            checked={canRefund && choices.subtractRefunds}
             onChange={(event) => set({ subtractRefunds: event.target.checked })}
           />
           Subtract refunds
