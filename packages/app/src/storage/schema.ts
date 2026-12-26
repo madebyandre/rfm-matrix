@@ -76,7 +76,12 @@ export type CustomerScoreRecord = {
   segmentId: string;
 };
 
-export type SettingsRecord = { lastProjectId?: string; onboardingDone: boolean };
+export type SettingsRecord = {
+  lastProjectId?: string;
+  onboardingDone: boolean;
+  /** Unset follows the system. */
+  theme?: 'light' | 'dark';
+};
 
 export interface RfmDb extends DBSchema {
   projects: { key: string; value: ProjectRecord; indexes: { updatedAt: number } };

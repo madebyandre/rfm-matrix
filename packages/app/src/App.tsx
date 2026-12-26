@@ -18,6 +18,7 @@ import { openSavedProject, projectForUpload } from './storage/open-project';
 import { markOnboardingDone, readSettings } from './storage/settings';
 import { useSavedProjects } from './storage/use-saved-projects';
 import { probeStorage, type StorageState } from './storage-probe';
+import { forgetTheme } from './theme/theme';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
@@ -60,7 +61,14 @@ export function App() {
   useHeadingFocus(content, screen.name);
 
   return (
-    <Page wide={screen.name === 'results' && !guide} onGuide={() => setGuide(true)}>
+    <Page
+      wide={screen.name === 'results' && !guide}
+      onGuide={() => setGuide(true)}
+      onHome={() => {
+        setGuide(false);
+        start();
+      }}
+    >
       {guide && <GuideScreen onBack={() => setGuide(false)} />}
       {/* Hidden, not unmounted, while the Guide is open, so the screen and its worker survive. */}
       <div ref={content} className={guide ? 'hidden' : 'contents'}>
@@ -81,9 +89,10 @@ export function App() {
         {screen.name === 'data' && (
           <ProjectDataScreen
             onBack={back}
-            onDeleted={() =>
-              setScreen({ name: 'start', notice: 'All data on this device was deleted.' })
-            }
+            onDeleted={() => {
+              forgetTheme();
+              setScreen({ name: 'start', notice: 'All data on this device was deleted.' });
+            }}
           />
         )}
         {screen.name === 'upload' && (

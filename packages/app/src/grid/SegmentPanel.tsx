@@ -56,7 +56,7 @@ export function SegmentPanel({ summary, onOpen, letterFor }: Props) {
                 type="button"
                 aria-label={`Open ${segment.name}`}
                 onClick={() => onOpen(segment.id)}
-                className="rounded-control text-left underline-offset-4 enabled:hover:text-action-text enabled:hover:underline"
+                className="rounded-control text-left sm:whitespace-nowrap underline-offset-4 enabled:hover:text-action-text enabled:hover:underline"
               >
                 {segment.name}
               </button>

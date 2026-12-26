@@ -8,6 +8,7 @@ import { formatDay } from '../screens/format';
 import { Heatmap } from './Heatmap';
 import { LeftOut } from './LeftOut';
 import { SegmentPanel } from './SegmentPanel';
+import { StartHere } from './StartHere';
 import { StatTiles } from './StatTiles';
 
 const count = (n: number) => n.toLocaleString('en-US');
@@ -23,6 +24,8 @@ type Props = {
   /** Only for a saved project (S10). */
   onMovement?(): void;
   onHowScores?(): void;
+  /** Exports from the "Start here" cards, which show only when this is given. */
+  onExport?(segmentId: string, segmentName: string): Promise<void>;
 };
 
 export function GridPage({
@@ -34,6 +37,7 @@ export function GridPage({
   onThresholds,
   onMovement,
   onHowScores,
+  onExport,
 }: Props) {
   return (
     <>
@@ -43,7 +47,15 @@ export function GridPage({
         repeatCustomers={result.repeatCustomers}
         analysisDate={result.analysisDate}
       />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+      {onExport && (
+        <StartHere
+          segments={map.segments}
+          summaries={result.segments.segments}
+          onOpen={onOpenSegment}
+          onExport={onExport}
+        />
+      )}
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <Heatmap cells={result.grid} segments={map.segments} onOpen={onOpenSegment} />
         <SegmentPanel
           summary={result.segments}

@@ -16,6 +16,7 @@ import { MovementScreen } from '../movement/MovementScreen';
 import { useBack } from '../navigation/back';
 import { useHeadingFocus } from '../navigation/use-heading-focus';
 import { RulesScreen } from '../rules/RulesScreen';
+import { exportSegmentFile } from '../segment/export-segment';
 import { SegmentScreen } from '../segment/SegmentScreen';
 import { loadProject, type SnapshotSummary, saveProjectMap } from '../storage/projects';
 import { ThresholdsScreen } from '../thresholds/ThresholdsScreen';
@@ -138,6 +139,9 @@ export function AnalysisView({
           onEditRules={() => setView({ name: 'rules' })}
           onThresholds={() => setView({ name: 'thresholds' })}
           onHowScores={() => setView({ name: 'how' })}
+          onExport={(id, name) =>
+            exportSegmentFile(handle.session, { id, name }, shown.analysisDate).then(setToast)
+          }
           {...(projectId ? { onMovement: () => void showMovement() } : {})}
         />
       )}

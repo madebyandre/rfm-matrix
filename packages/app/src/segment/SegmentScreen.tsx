@@ -4,12 +4,11 @@ import type { Segment, SegmentSummary } from '@rfm-matrix/core';
 import { useEffect, useState } from 'react';
 import type { AnalysisSession } from '../analysis/analysis-client';
 import { Button } from '../components/Button';
-import { downloadFile } from '../components/download';
 import { Notice } from '../components/Notice';
 import { familyOf } from '../grid/families';
-import { plural } from '../screens/plural';
 import { CustomerList, pageSize } from './CustomerList';
-import { exportFileName, type SegmentPage, type Sort, type SortKey } from './customer-table';
+import type { SegmentPage, Sort, SortKey } from './customer-table';
+import { exportSegmentFile } from './export-segment';
 
 type Props = {
   segment: Segment;
@@ -55,10 +54,7 @@ export function SegmentScreen(props: Props) {
   async function exportSegment() {
     setExporting(true);
     try {
-      const { file, rows } = await session.exportSegment(segment.id, segment.name);
-      const name = exportFileName(segment.name, analysisDate);
-      downloadFile(file, name);
-      onExported(`Exported ${name} · ${plural(rows, 'customer')}`);
+      onExported(await exportSegmentFile(session, segment, analysisDate));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

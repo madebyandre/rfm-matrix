@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import { dbName } from './db';
-import { markOnboardingDone, readSettings } from './settings';
+import { markOnboardingDone, readSettings, saveTheme } from './settings';
 
 afterEach(async () => {
   await new Promise((resolve) => {
@@ -19,5 +19,11 @@ describe('app settings (SCHEMA.md "settings")', () => {
   it('remembers that the first-upload questions were answered', async () => {
     await markOnboardingDone();
     expect(await readSettings()).toEqual({ onboardingDone: true });
+  });
+
+  it('keeps the chosen theme beside the other settings', async () => {
+    await markOnboardingDone();
+    await saveTheme('dark');
+    expect(await readSettings()).toEqual({ onboardingDone: true, theme: 'dark' });
   });
 });

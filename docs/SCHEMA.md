@@ -16,7 +16,7 @@ Project 1 → many Snapshots → many CustomerScores. Project 1 → 1 active Seg
 | `segmentMaps` | Editable rules | `id` (UUID) | `projectId`, `segments[]` (id, name, description, suggestedAction, sortOrder), `cells` (125 entries: r, f, m → segmentId), `updatedAt` | `projectId` | `projectId` |
 | `snapshots` | One finished analysis | `id` (UUID) | `projectId`, `createdAt`, `sourceFileName`, `sourceFileHash`, `analysisDate`, `frozenConfig`, `frozenMap`, `breakpoints`, `rowCounts` (read, excluded, used), `customerCount` | `projectId` | `[projectId, createdAt]` |
 | `customerScores` | One customer in one snapshot | `[snapshotId, customerKey]` | `email` (only if mapped), `firstOrderAt`, `lastOrderAt`, `recencyDays`, `frequency`, `monetaryMinor`, `r`, `f`, `m`, `segmentId` | `snapshotId` | `[snapshotId, segmentId]` |
-| `settings` | App preferences | `'app'` | `lastProjectId`, `onboardingDone` | — | — |
+| `settings` | App preferences | `'app'` | `lastProjectId`, `onboardingDone`, `theme` (unset follows the system; also copied to `localStorage` as `rfm-matrix-theme`, which a reload cannot outrun) | — | — |
 
 Movement is computed on demand by joining `customerScores` on `customerKey`; it is not stored.
 
