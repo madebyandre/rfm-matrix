@@ -22,7 +22,8 @@ What changed in each release, written for the people who use the app. Versions f
   wider screens.
 - **Start here:** above the grid, the segments to act on first, each with what to do and a
   button to export it.
-- **Logo:** press it in the top left to go to the start screen.
+- **Logo:** press it in the top left to go to the start screen. It is the browser tab's icon
+  too.
 - **Light or dark:** a button in the name bar, remembered on this device. Until you press it,
   the app follows your system.
 
