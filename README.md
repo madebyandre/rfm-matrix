@@ -71,7 +71,7 @@ Requires Node 24 and pnpm (via `corepack enable`).
 
 ```sh
 pnpm install
-pnpm --filter @rfm-matrix/app dev   # the app at http://localhost:5173
+pnpm dev                            # the app at http://localhost:5173 (npm run dev works too)
 pnpm lint && pnpm typecheck && pnpm test
 pnpm test:e2e                       # builds, then runs Playwright in Chromium
 pnpm bench:ci                       # the 100,000-row benchmark
