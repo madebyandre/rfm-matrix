@@ -4,15 +4,21 @@ import type { SegmentsSummary } from '@rfm-matrix/core';
 import { useState } from 'react';
 import { familyOf } from './families';
 import { SortHeader } from './SortHeader';
+import { segmentLetter } from './segment-letters';
 import { nextSort, type SegmentSort, sortSegments } from './segment-sort';
 
 const count = (n: number) => n.toLocaleString('en-US');
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
 const number = 'px-0.5 py-2 text-right font-mono text-number sm:px-2';
 
-type Props = { summary: SegmentsSummary; onOpen?(segmentId: string): void };
+type Props = {
+  summary: SegmentsSummary;
+  onOpen?(segmentId: string): void;
+  /** Beside the grid, which shows these segments by letter on phones: their order in the map. */
+  letterFor?: string[];
+};
 
-export function SegmentPanel({ summary, onOpen }: Props) {
+export function SegmentPanel({ summary, onOpen, letterFor }: Props) {
   // Bars are drawn relative to the largest share so small segments stay visible; the exact
   // share is printed beside each bar.
   const largest = Math.max(0, ...summary.segments.map((s) => s.revenueShare));
@@ -45,20 +51,30 @@ export function SegmentPanel({ summary, onOpen }: Props) {
           {sortSegments(summary.segments, sort).map((segment) => {
             const family = familyOf(segment.id);
             const bar = largest > 0 ? (Math.max(0, segment.revenueShare) / largest) * 100 : 0;
+            const name = onOpen ? (
+              <button
+                type="button"
+                aria-label={`Open ${segment.name}`}
+                onClick={() => onOpen(segment.id)}
+                className="rounded-control text-left underline-offset-4 enabled:hover:text-action-text enabled:hover:underline"
+              >
+                {segment.name}
+              </button>
+            ) : (
+              segment.name
+            );
             return (
               <tr key={segment.id} data-segment={segment.id} className="border-b border-border">
                 <th scope="row" className="px-1 py-2 font-normal sm:px-2">
-                  {onOpen ? (
-                    <button
-                      type="button"
-                      aria-label={`Open ${segment.name}`}
-                      onClick={() => onOpen(segment.id)}
-                      className="rounded-control text-left underline-offset-4 enabled:hover:text-action-text enabled:hover:underline"
-                    >
-                      {segment.name}
-                    </button>
+                  {letterFor ? (
+                    <span className="flex items-baseline">
+                      <span aria-hidden className="w-4 shrink-0 font-semibold sm:hidden">
+                        {segmentLetter(letterFor, segment.id)}
+                      </span>
+                      {name}
+                    </span>
                   ) : (
-                    segment.name
+                    name
                   )}
                 </th>
                 <td className="hidden px-2 py-2 sm:table-cell">

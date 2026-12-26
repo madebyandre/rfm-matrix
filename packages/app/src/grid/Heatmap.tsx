@@ -3,6 +3,7 @@
 // around the grid, a thin surface-coloured line between cells of the same segment.
 import type { GridCell, Segment } from '@rfm-matrix/core';
 import { heatClasses, heatStep } from './heat';
+import { segmentLetter } from './segment-letters';
 
 type Props = { cells: GridCell[]; segments: Segment[]; onOpen?(segmentId: string): void };
 
@@ -37,6 +38,7 @@ export function Heatmap({ cells, segments, onOpen }: Props) {
   const name = (id: string | null) =>
     id === null ? 'Mixed segments' : (segments.find((s) => s.id === id)?.name ?? id);
   const labelled = new Set<string | null>();
+  const ids = segments.map((s) => s.id);
   const rows = [5, 4, 3, 2, 1] as const;
   const columns = [1, 2, 3, 4, 5] as const;
 
@@ -74,9 +76,14 @@ export function Heatmap({ cells, segments, onOpen }: Props) {
                 const content = (
                   <>
                     {first && (
-                      <span className="block break-words hyphens-auto text-small leading-tight">
-                        {segment}
-                      </span>
+                      <>
+                        <span className="hidden break-words hyphens-auto text-small leading-tight sm:block">
+                          {segment}
+                        </span>
+                        <span className="block text-small font-semibold leading-tight sm:hidden">
+                          {cell.segmentId ? segmentLetter(ids, cell.segmentId) : 'Mixed'}
+                        </span>
+                      </>
                     )}
                     <span className="font-mono text-number">
                       {cell.customers.toLocaleString('en-US')}
@@ -114,6 +121,7 @@ export function Heatmap({ cells, segments, onOpen }: Props) {
       </table>
       <p className="mt-2 text-small text-text-secondary">
         R5 bought most recently, F5 most often. Stronger colour means more customers.
+        <span className="sm:hidden"> Letters match the segment table.</span>
       </p>
     </div>
   );

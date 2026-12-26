@@ -33,6 +33,8 @@ The first release, for early testers.
 - The browser's Back button now goes back one screen instead of leaving the app, and keyboard
   focus moves to the new screen's heading.
 - In the dark theme, the grid's numbers stay readable while the cells fill in.
+- On phones, the grid shows a letter for each segment instead of a name broken across lines;
+  the segment table beside it shows the same letters.
 
 ### What you can do
 
