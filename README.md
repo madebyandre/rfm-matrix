@@ -12,12 +12,16 @@ a few minutes. Free, open source (MIT), and private: your file never leaves your
 3. **Choose which orders count**: statuses, refunds, gross or net, and the analysis date.
 4. **Run analysis.** Every customer gets a score from 1 to 5 for Recency, Frequency and
    Monetary value, and lands in one of 11 segments, from Champions to Lost.
-5. **Open a segment** to see who is in it and what to do about them, then **Export** the list as
+5. **Start here**: above the grid, the segments to act on first (such as Can't lose them and At
+   risk), each with a suggested action and an **Export** button.
+6. **Open a segment** to see who is in it and what to do about them, then **Export** the list as
    a CSV for your email tool.
 
 Next month, upload a new export into the same project to see who moved between segments.
 
-No file to hand? Press **Try sample data** on the start screen.
+No file to hand? Press **Try sample data** on the start screen. **Guide**, at the top of every
+screen, explains RFM and the app in plain words. The app follows your system's light or dark
+setting until you choose one with the button beside it.
 
 ## Your data stays on your device
 
@@ -26,8 +30,8 @@ No file to hand? Press **Try sample data** on the start screen.
   blocks any that code might try.
 - Only per-customer totals are saved, in your browser's storage on this device. Raw order rows,
   names, addresses and phone numbers are never stored.
-- **Save project file** keeps a copy you control; **Delete all data** removes every project and
-  result from this device.
+- **Save project file** keeps a copy you control; **Delete all data** removes every project,
+  result and setting from this device.
 - After the first visit the app also works offline.
 
 Browsers can clear their storage, so save a project file if you want to keep your results.
@@ -43,6 +47,8 @@ Browsers can clear their storage, so save a project file if you want to keep you
   percentiles. Equal values always get equal scores.
 - Segments come from Recency × Frequency; Monetary sorts customers within a segment. You can
   change which scores belong to which segment in **Edit segment rules**.
+- You can set what each score needs yourself in **Score thresholds**, for example "R5: ordered
+  within 30 days".
 
 The **How scores work** screen shows the cut points and bin sizes for your own data. The full
 rules are in [TRD §8](docs/TRD.md) and the default segments in [SCHEMA.md](docs/SCHEMA.md).
@@ -67,7 +73,8 @@ or customer details: issues are public.
 
 ## For developers
 
-Requires Node 24 and pnpm (via `corepack enable`).
+Requires Node 24. The project uses pnpm, not npm, to install: run `corepack enable` once to get
+it (this may need `sudo`), or write `corepack pnpm` wherever the commands below say `pnpm`.
 
 ```sh
 pnpm install
