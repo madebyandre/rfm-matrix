@@ -41,11 +41,11 @@ Adjust the wording so it sounds like you.
 >
 > Your data stays on your computer. The app runs entirely in your browser: there's no server,
 > no account and no analytics, and your file is never uploaded anywhere. You can check that in
-> the code: https://github.com/andreacasonato/rfm-matrix
+> the code: https://github.com/madebyandre/rfm-matrix
 >
 > Would you try it over the next four weeks?
 >
-> 1. This week: open https://andreacasonato.github.io/rfm-matrix/, upload your order export,
+> 1. This week: open https://madebyandre.github.io/rfm-matrix/, upload your order export,
 >    and export a segment you'd actually email. About 15 minutes.
 > 2. In about four weeks: export your orders again and add the new file to the same project,
 >    to see who moved between segments. About 5 minutes.

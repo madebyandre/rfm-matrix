@@ -62,13 +62,13 @@ describe('allowlist matching', () => {
 describe('the app allowlist', () => {
   it('allows links to the project issues, and nothing else on GitHub', () => {
     const text = [
-      '"https://github.com/andreacasonato/rfm-matrix/issues/new/choose"',
-      '"https://github.com/andreacasonato/rfm-matrix/issues/new?template=bug_report.md"',
-      '"https://github.com/andreacasonato/rfm-matrix/raw/main/x.js"',
+      '"https://github.com/madebyandre/rfm-matrix/issues/new/choose"',
+      '"https://github.com/madebyandre/rfm-matrix/issues/new?template=bug_report.md"',
+      '"https://github.com/madebyandre/rfm-matrix/raw/main/x.js"',
       '"https://github.com/other/"',
     ].join(' ');
     expect(disallowedUrls(text, allowedUrls)).toEqual([
-      'https://github.com/andreacasonato/rfm-matrix/raw/main/x.js',
+      'https://github.com/madebyandre/rfm-matrix/raw/main/x.js',
       'https://github.com/other/',
     ]);
   });

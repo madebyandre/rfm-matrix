@@ -1,6 +1,6 @@
 # Releasing
 
-How a version reaches the live app at https://andreacasonato.github.io/rfm-matrix/. Only the
+How a version reaches the live app at https://madebyandre.github.io/rfm-matrix/. Only the
 maintainer releases (AGENTS.md: agents never push, tag or publish). Production deploys only from
 a tagged release on `main` (TRD §13).
 

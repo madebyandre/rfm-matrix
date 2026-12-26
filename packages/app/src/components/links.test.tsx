@@ -16,9 +16,9 @@ describe('ExternalLink', () => {
   });
 
   it('points only at the project issues on GitHub (PRD §12)', () => {
-    expect(feedbackUrl).toBe('https://github.com/andreacasonato/rfm-matrix/issues/new/choose');
+    expect(feedbackUrl).toBe('https://github.com/madebyandre/rfm-matrix/issues/new/choose');
     expect(bugReportUrl).toBe(
-      'https://github.com/andreacasonato/rfm-matrix/issues/new?template=bug_report.md',
+      'https://github.com/madebyandre/rfm-matrix/issues/new?template=bug_report.md',
     );
   });
 });
