@@ -25,7 +25,7 @@ export function SegmentPanel({ summary, onOpen, letterFor }: Props) {
   const [sort, setSort] = useState<SegmentSort>({ key: 'segment' });
   const header = { sort, onSort: (column: SegmentSort['key']) => setSort(nextSort(sort, column)) };
   return (
-    <div className="overflow-x-auto rounded-panel border border-border bg-surface p-3 sm:p-4">
+    <div className="overflow-x-auto rounded-panel border border-border bg-surface p-3 max-[360px]:p-2 sm:p-4">
       <table className="w-full border-collapse text-left">
         <caption className="pb-2 text-left text-section font-semibold">Segments</caption>
         <thead>
@@ -65,10 +65,13 @@ export function SegmentPanel({ summary, onOpen, letterFor }: Props) {
             );
             return (
               <tr key={segment.id} data-segment={segment.id} className="border-b border-border">
-                <th scope="row" className="px-1 py-2 font-normal sm:px-2">
+                <th scope="row" className="px-1 py-2 font-normal max-[360px]:text-small sm:px-2">
                   {letterFor ? (
                     <span className="flex items-baseline">
-                      <span aria-hidden className="w-4 shrink-0 font-semibold sm:hidden">
+                      <span
+                        aria-hidden
+                        className="w-4 shrink-0 font-semibold max-[360px]:w-3 sm:hidden"
+                      >
                         {segmentLetter(letterFor, segment.id)}
                       </span>
                       {name}
