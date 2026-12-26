@@ -96,7 +96,7 @@ export function Heatmap({ cells, segments, onOpen }: Props) {
                     aria-label={`${segment}, R${r} F${f}: ${cell.customers.toLocaleString('en-US')} customers`}
                     title={segment}
                     style={{ animationDelay: `${((5 - r) * 5 + i) * 25}ms` }}
-                    className={`h-14 border-2 p-1 align-top sm:h-16 sm:p-2 ${heatClasses[step]} ${
+                    className={`h-14 border p-1 align-top sm:h-16 sm:p-2 ${heatClasses[step]} ${
                       step > 0 ? 'motion-safe:animate-heat-fill' : ''
                     } ${edgeClasses(cell, cells)}`}
                   >

@@ -55,7 +55,7 @@ export function GridPage({
           onExport={onExport}
         />
       )}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
         <Heatmap cells={result.grid} segments={map.segments} onOpen={onOpenSegment} />
         <SegmentPanel
           summary={result.segments}

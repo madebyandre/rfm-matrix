@@ -18,6 +18,8 @@ What changed in each release, written for the people who use the app. Versions f
   the app reads, and a small example.
 - **Sort the segment list** by customers, share or revenue, highest or lowest first.
 - **Movement** warns when two analyses used different score thresholds.
+- The grid's segment outlines are lighter, and segment names in the table stay on one line on
+  wider screens.
 - **Start here:** above the grid, the segments to act on first, each with what to do and a
   button to export it.
 - **Logo:** press it in the top left to go to the start screen.
