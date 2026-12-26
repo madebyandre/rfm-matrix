@@ -47,11 +47,19 @@
   --text-number--line-height: 20px;
 
   /* The one animated moment (DESIGN.md): heatmap cells fill once when an analysis finishes.
-     Used only with the motion-safe variant, so reduced-motion users see no animation. */
+     Used only with the motion-safe variant, so reduced-motion users see no animation.
+     Text holds the primary colour until the fill is about three quarters there (55% of the time
+     on the ease-out), then switches: the brightest dark-theme cells end with dark text,
+     unreadable on the colour they start from. */
   --animate-heat-fill: heat-fill 600ms ease-out both;
   @keyframes heat-fill {
     from {
       background-color: var(--color-surface);
+      color: var(--color-text-primary);
+    }
+    55% {
+      color: var(--color-text-primary);
+      animation-timing-function: step-start;
     }
   }
 

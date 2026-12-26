@@ -30,6 +30,14 @@ What changed in each release, written for the people who use the app. Versions f
 ## 0.1.0 (2026-10-30)
 
 The first release, for early testers.
+- The browser's Back button now goes back one screen instead of leaving the app, and keyboard
+  focus moves to the new screen's heading.
+- In the dark theme, the grid's numbers stay readable while the cells fill in.
+- On phones, the grid shows a letter for each segment instead of a name broken across lines;
+  the segment table beside it shows the same letters.
+- Score thresholds no longer scrolls sideways on a phone.
+- Controls with nothing to do are gone or switched off: page buttons on a one-page list, and
+  Subtract refunds for a file with no refunds.
 
 ### What you can do
 

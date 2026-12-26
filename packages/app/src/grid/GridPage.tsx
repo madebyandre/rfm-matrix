@@ -45,7 +45,11 @@ export function GridPage({
       />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
         <Heatmap cells={result.grid} segments={map.segments} onOpen={onOpenSegment} />
-        <SegmentPanel summary={result.segments} onOpen={onOpenSegment} />
+        <SegmentPanel
+          summary={result.segments}
+          onOpen={onOpenSegment}
+          letterFor={map.segments.map((s) => s.id)}
+        />
       </div>
       {(onThresholds || onEditRules || onMovement) && (
         <div className="flex flex-wrap items-start gap-x-6 gap-y-4">

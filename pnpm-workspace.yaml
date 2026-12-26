@@ -9,5 +9,7 @@ minimumReleaseAge: 20160
 # than 14 days, so it is exempted as a security fix approved by the maintainer.
 overrides:
   undici: 8.12.2
+  # ADR-0021: jsdom asks for a parse5 with a known advisory; remove once it no longer does.
+  parse5: 8.1.1
 minimumReleaseAgeExclude:
   - undici@8.12.2

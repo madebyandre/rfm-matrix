@@ -48,7 +48,7 @@ type Props = {
 };
 
 const field =
-  'h-9 w-24 rounded-control border border-control-border bg-surface px-2 text-right font-mono text-number text-text-primary disabled:border-dashed disabled:bg-canvas disabled:text-text-secondary aria-[invalid=true]:border-negative';
+  'h-9 w-20 sm:w-24 rounded-control border border-control-border bg-surface px-2 text-right font-mono text-number text-text-primary disabled:border-dashed disabled:bg-canvas disabled:text-text-secondary aria-[invalid=true]:border-negative';
 
 export function ThresholdCard({ dimension: d, choice, onChange, quintiles, counts }: Props) {
   const { name, what, own, ask, before, after } = copy[d];
@@ -68,7 +68,7 @@ export function ThresholdCard({ dimension: d, choice, onChange, quintiles, count
     onChange({ ...choice, breaks: choice.breaks.map((b, j) => (j === i ? value.trim() : b)) });
 
   return (
-    <fieldset className="flex flex-col gap-3 rounded-panel border border-border bg-surface p-6">
+    <fieldset className="flex min-w-0 flex-col gap-3 rounded-panel border border-border bg-surface p-4 sm:p-6">
       <legend className="float-left font-semibold">{name}</legend>
       <p className="clear-left text-small text-text-secondary">{what}</p>
       <div role="radiogroup" aria-label={`${name}: who decides`} className="flex flex-col gap-2">
@@ -123,7 +123,7 @@ export function ThresholdCard({ dimension: d, choice, onChange, quintiles, count
                   <td className="py-2 pr-2">
                     <div className="flex flex-wrap items-center gap-2">
                       {score > 1 && (
-                        <label className="flex items-center gap-2 whitespace-nowrap">
+                        <label className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:whitespace-nowrap">
                           {before}
                           <input
                             className={field}
