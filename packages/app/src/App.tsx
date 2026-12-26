@@ -1,52 +1,23 @@
-// Screen switching (ADR-0011: a small state machine, no router).
-import type { CsvPreview } from '@rfm-matrix/io';
-import { useEffect, useState } from 'react';
-import type { AnalysisPlan, CsvFormat } from './analysis/protocol';
+// Screen switching: the screens and the way back from each are in screens/app-screen.ts.
+import { useEffect, useRef, useState } from 'react';
 import { Page } from './components/Page';
 import { ProjectDataScreen } from './data/ProjectDataScreen';
 import { recordStorage } from './diagnostics/diagnostics';
 import { GuideScreen } from './guide/GuideScreen';
-import { type Onboarding, OnboardingScreen } from './onboarding/OnboardingScreen';
+import { useBack } from './navigation/back';
+import { useHeadingFocus } from './navigation/use-heading-focus';
+import { OnboardingScreen } from './onboarding/OnboardingScreen';
 import { loadSample } from './sample';
-import type { ProjectContext } from './screens/AnalysisView';
+import { depthOf, keep, previousScreen, type Screen } from './screens/app-screen';
 import { CleanScreen } from './screens/CleanScreen';
 import { MapScreen } from './screens/MapScreen';
-import { type AnalysisInput, ResultsScreen } from './screens/ResultsScreen';
+import { ResultsScreen } from './screens/ResultsScreen';
 import { StartScreen } from './screens/StartScreen';
 import { UploadScreen } from './screens/UploadScreen';
-import { type IntoProject, openSavedProject, projectForUpload } from './storage/open-project';
+import { openSavedProject, projectForUpload } from './storage/open-project';
 import { markOnboardingDone, readSettings } from './storage/settings';
 import { useSavedProjects } from './storage/use-saved-projects';
 import { probeStorage, type StorageState } from './storage-probe';
-
-type Screen =
-  | { name: 'start'; notice?: string }
-  | { name: 'data' }
-  | ({ name: 'upload' } & Carry)
-  | ({ name: 'questions'; file: File; preview: CsvPreview } & Carry)
-  | ({ name: 'map'; file: File; preview: CsvPreview } & Carry)
-  | ({
-      name: 'clean';
-      file: File;
-      preview: CsvPreview;
-      plan: AnalysisPlan;
-      format: CsvFormat;
-    } & Carry)
-  | {
-      name: 'results';
-      label: string;
-      load(): Promise<AnalysisInput>;
-      project?: ProjectContext;
-      into?: IntoProject;
-    };
-
-/** Carried through upload: the saved project a new export goes into (journey 4), and the
- * first-upload answers (S11). */
-type Carry = { into?: IntoProject; answers?: Onboarding };
-const keep = ({ into, answers }: Carry) => ({
-  ...(into ? { into } : {}),
-  ...(answers ? { answers } : {}),
-});
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
@@ -82,12 +53,17 @@ export function App() {
   }
 
   const start = () => setScreen({ name: 'start' });
+  const back = () => setScreen(previousScreen(screen));
+  useBack(1, depthOf[screen.name], back);
+  useBack(3, guide ? 1 : 0, () => setGuide(false));
+  const content = useRef<HTMLDivElement>(null);
+  useHeadingFocus(content, screen.name);
 
   return (
     <Page wide={screen.name === 'results' && !guide} onGuide={() => setGuide(true)}>
       {guide && <GuideScreen onBack={() => setGuide(false)} />}
       {/* Hidden, not unmounted, while the Guide is open, so the screen and its worker survive. */}
-      <div className={guide ? 'hidden' : 'contents'}>
+      <div ref={content} className={guide ? 'hidden' : 'contents'}>
         {screen.name === 'start' && (
           <StartScreen
             storage={storage}
@@ -104,7 +80,7 @@ export function App() {
         )}
         {screen.name === 'data' && (
           <ProjectDataScreen
-            onBack={start}
+            onBack={back}
             onDeleted={() =>
               setScreen({ name: 'start', notice: 'All data on this device was deleted.' })
             }
@@ -112,7 +88,7 @@ export function App() {
         )}
         {screen.name === 'upload' && (
           <UploadScreen
-            onBack={start}
+            onBack={back}
             onContinue={(file, preview) => {
               const next = { file, preview, ...keep(screen) };
               setScreen(
@@ -139,7 +115,7 @@ export function App() {
           <MapScreen
             fileName={screen.file.name}
             preview={screen.preview}
-            onBack={() => setScreen({ name: 'upload', ...keep(screen) })}
+            onBack={back}
             {...(screen.into ? { previous: screen.into.mapping } : {})}
             {...(screen.answers ? { answers: screen.answers } : {})}
             onConfirm={(plan) =>
@@ -159,14 +135,7 @@ export function App() {
             file={screen.file}
             plan={screen.plan}
             format={screen.format}
-            onBack={() =>
-              setScreen({
-                name: 'map',
-                file: screen.file,
-                preview: screen.preview,
-                ...keep(screen),
-              })
-            }
+            onBack={back}
             {...(screen.into ? { previous: screen.into } : {})}
             {...(screen.answers ? { startDate: screen.answers } : {})}
             onRun={(chosen) => {

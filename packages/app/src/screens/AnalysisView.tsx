@@ -13,6 +13,8 @@ import { Toast } from '../components/Toast';
 import { GridPage } from '../grid/GridPage';
 import { HowScoresWork } from '../how/HowScoresWork';
 import { MovementScreen } from '../movement/MovementScreen';
+import { useBack } from '../navigation/back';
+import { useHeadingFocus } from '../navigation/use-heading-focus';
 import { RulesScreen } from '../rules/RulesScreen';
 import { SegmentScreen } from '../segment/SegmentScreen';
 import { loadProject, type SnapshotSummary, saveProjectMap } from '../storage/projects';
@@ -63,6 +65,14 @@ export function AnalysisView({
   // Known once this analysis is saved, or from the start when a saved project was opened.
   const [projectId, setProjectId] = useState(project?.id);
   const saveStarted = useRef(false);
+  const toGrid = () => setView({ name: 'grid' });
+  useBack(2, view.name === 'grid' ? 0 : 1, () => {
+    // Leaving the rules unsaved: the worker must drop the draft, as Discard changes does.
+    if (view.name === 'rules') void handle.session.applyMap(map);
+    toGrid();
+  });
+  const content = useRef<HTMLDivElement>(null);
+  useHeadingFocus(content, view.name);
 
   useEffect(() => {
     if (!project?.sourceFileName || saveStarted.current) return;
@@ -117,7 +127,7 @@ export function AnalysisView({
   const summary = segment && shown.segments.segments.find((s) => s.id === segment.id);
 
   return (
-    <>
+    <div ref={content} className="contents">
       {saved && view.name === 'grid' && <SaveStatus state={saved} />}
       {view.name === 'grid' && (
         <GridPage
@@ -138,7 +148,7 @@ export function AnalysisView({
           session={handle.session}
           analysisDate={shown.analysisDate}
           hasEmail={hasEmail}
-          onBack={() => setView({ name: 'grid' })}
+          onBack={toGrid}
           onExported={setToast}
         />
       )}
@@ -149,14 +159,14 @@ export function AnalysisView({
           cellCustomers={shown.cellCustomers}
           session={handle.session}
           onSave={saveRules}
-          onClose={() => setView({ name: 'grid' })}
+          onClose={toGrid}
         />
       )}
       {view.name === 'movement' && (
         <MovementScreen
           snapshots={view.snapshots}
           map={map}
-          onBack={() => setView({ name: 'grid' })}
+          onBack={toGrid}
           onExported={setToast}
         />
       )}
@@ -166,7 +176,7 @@ export function AnalysisView({
           breakpoints={shown.breakpoints}
           cellCustomers={shown.cellCustomers}
           analysisDate={shown.analysisDate}
-          onBack={() => setView({ name: 'grid' })}
+          onBack={toGrid}
         />
       )}
       {view.name === 'thresholds' && (
@@ -177,10 +187,10 @@ export function AnalysisView({
           session={handle.session}
           saving={saved === 'saving'}
           onApplied={applyThresholds}
-          onClose={() => setView({ name: 'grid' })}
+          onClose={toGrid}
         />
       )}
       {toast && <Toast message={toast} onClose={() => setToast(null)} />}
-    </>
+    </div>
   );
 }

@@ -30,6 +30,8 @@ What changed in each release, written for the people who use the app. Versions f
 ## 0.1.0 (2026-10-30)
 
 The first release, for early testers.
+- The browser's Back button now goes back one screen instead of leaving the app, and keyboard
+  focus moves to the new screen's heading.
 
 ### What you can do
 
