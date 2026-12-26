@@ -1,5 +1,5 @@
-// App preferences on this device (SCHEMA.md "settings"): for now, whether the first-upload
-// questions were answered (S11). Reading never creates the database.
+// App preferences on this device (SCHEMA.md "settings"): whether the first-upload questions were
+// answered (S11), and the chosen theme. Reading never creates the database.
 import { dbExists, openDb } from './db';
 import type { SettingsRecord } from './schema';
 
@@ -15,12 +15,16 @@ export async function readSettings(): Promise<SettingsRecord> {
   }
 }
 
-export async function markOnboardingDone(): Promise<void> {
+async function change(patch: Partial<SettingsRecord>): Promise<void> {
   const db = await openDb();
   try {
     const current = (await db.get('settings', 'app')) ?? fresh;
-    await db.put('settings', { ...current, onboardingDone: true }, 'app');
+    await db.put('settings', { ...current, ...patch }, 'app');
   } finally {
     db.close();
   }
 }
+
+export const markOnboardingDone = () => change({ onboardingDone: true });
+
+export const saveTheme = (theme: 'light' | 'dark') => change({ theme });

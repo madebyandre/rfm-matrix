@@ -18,6 +18,7 @@ import { openSavedProject, projectForUpload } from './storage/open-project';
 import { markOnboardingDone, readSettings } from './storage/settings';
 import { useSavedProjects } from './storage/use-saved-projects';
 import { probeStorage, type StorageState } from './storage-probe';
+import { forgetTheme } from './theme/theme';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
@@ -81,9 +82,10 @@ export function App() {
         {screen.name === 'data' && (
           <ProjectDataScreen
             onBack={back}
-            onDeleted={() =>
-              setScreen({ name: 'start', notice: 'All data on this device was deleted.' })
-            }
+            onDeleted={() => {
+              forgetTheme();
+              setScreen({ name: 'start', notice: 'All data on this device was deleted.' });
+            }}
           />
         )}
         {screen.name === 'upload' && (

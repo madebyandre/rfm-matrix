@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
+import { ThemeToggle } from '../theme/ThemeToggle';
 import { Button } from './Button';
 import { ExternalLink, feedbackUrl } from './ExternalLink';
 
 type Props = { children: ReactNode; wide?: boolean; onGuide?(): void };
 
-/** App frame: name bar with Guide and Feedback, and a centred column for the current screen; `wide` for the grid. */
+/** App frame: name bar with the theme button, Guide and Feedback, and a centred column for the current screen; `wide` for the grid. */
 export function Page({ children, wide = false, onGuide }: Props) {
   const width = wide ? 'max-w-6xl' : 'max-w-4xl';
   return (
@@ -13,6 +14,7 @@ export function Page({ children, wide = false, onGuide }: Props) {
         <div className={`mx-auto flex ${width} items-center justify-between gap-4 px-4 py-3`}>
           <span className="font-semibold">RFM Matrix</span>
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             {onGuide && (
               <Button variant="quiet" className="h-auto text-small" onClick={onGuide}>
                 Guide
