@@ -61,7 +61,14 @@ export function App() {
   useHeadingFocus(content, screen.name);
 
   return (
-    <Page wide={screen.name === 'results' && !guide} onGuide={() => setGuide(true)}>
+    <Page
+      wide={screen.name === 'results' && !guide}
+      onGuide={() => setGuide(true)}
+      onHome={() => {
+        setGuide(false);
+        start();
+      }}
+    >
       {guide && <GuideScreen onBack={() => setGuide(false)} />}
       {/* Hidden, not unmounted, while the Guide is open, so the screen and its worker survive. */}
       <div ref={content} className={guide ? 'hidden' : 'contents'}>
