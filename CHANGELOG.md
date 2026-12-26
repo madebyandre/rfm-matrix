@@ -32,6 +32,7 @@ What changed in each release, written for the people who use the app. Versions f
 The first release, for early testers.
 - The browser's Back button now goes back one screen instead of leaving the app, and keyboard
   focus moves to the new screen's heading.
+- In the dark theme, the grid's numbers stay readable while the cells fill in.
 
 ### What you can do
 
