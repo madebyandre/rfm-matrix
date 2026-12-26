@@ -1,9 +1,32 @@
 // Light or dark (DESIGN_BRIEF): the system's setting until the user picks one with the button.
-// The choice is kept in the app's settings on this device, so Delete all data removes it.
+// The choice is kept in the app's settings on this device, with a copy in localStorage: that
+// one is written at once, so a reload cannot outrun it, and read before the first paint.
+// Delete all data removes both.
 import { useSyncExternalStore } from 'react';
 import { readSettings, saveTheme } from '../storage/settings';
 
 export type Theme = 'light' | 'dark';
+
+const copyKey = 'rfm-matrix-theme';
+
+// A browser that will not store data throws on any use of localStorage.
+function readCopy(): Theme | undefined {
+  try {
+    const value = window.localStorage.getItem(copyKey);
+    return value === 'light' || value === 'dark' ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function writeCopy(theme: Theme | undefined): void {
+  try {
+    if (theme) window.localStorage.setItem(copyKey, theme);
+    else window.localStorage.removeItem(copyKey);
+  } catch {
+    // The choice then lasts until the tab closes.
+  }
+}
 
 let chosen: Theme | undefined;
 const listeners = new Set<() => void>();
@@ -42,9 +65,19 @@ export async function loadTheme(): Promise<void> {
 
 export function chooseTheme(theme: Theme): void {
   apply(theme);
+  writeCopy(theme);
   // Without storage the choice lasts until the tab closes.
   saveTheme(theme).catch(() => {});
 }
 
 /** Back to the system's setting, after Delete all data. */
-export const forgetTheme = (): void => apply(undefined);
+export function forgetTheme(): void {
+  writeCopy(undefined);
+  apply(undefined);
+}
+
+// Before the app renders, so a reload does not flash the system's theme first.
+if (typeof document !== 'undefined') {
+  const copy = readCopy();
+  if (copy) apply(copy);
+}

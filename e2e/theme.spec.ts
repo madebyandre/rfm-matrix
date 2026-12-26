@@ -48,3 +48,18 @@ test('the top bar still fits the narrowest phone', async ({ page }) => {
   await expect(page.getByRole('button', { name: /theme$/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
+
+test('a reload straight after pressing the button keeps the choice', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('./');
+  await expect(toDark(page)).toBeVisible();
+  // Click and reload in one go, before any background save could finish (CI hit this).
+  await Promise.all([
+    page.waitForEvent('load'),
+    toDark(page).evaluate((button: HTMLButtonElement) => {
+      button.click();
+      location.reload();
+    }),
+  ]);
+  await expect(toLight(page)).toBeVisible();
+});
